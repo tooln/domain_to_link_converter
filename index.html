@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domain to Links Converter</title>
+    <style>
+        /* General reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #343a40;
+            font-size: 2.5rem;
+            margin: 30px 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #495057;
+            background-color: #f1f3f5;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            border-color: #007bff;
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .links {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .link {
+            display: block;
+            color: #007bff;
+            font-size: 1rem;
+            margin: 10px 0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .link:hover {
+            color: #0056b3;
+        }
+
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.875rem;
+            padding: 20px 0;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Domain to Links Converter</h1>
+        
+        <textarea id="domainInput" placeholder="Paste domains here, one per line..."></textarea>
+
+        <button onclick="generateLinks()">Generate Links</button>
+        <button onclick="openAllLinks()">Open All Links in New Tabs</button>
+
+        <div class="links" id="linkContainer"></div>
+    </div>
+
+    <footer>
+        <p>Powered by <strong>Secure Startups LLC</strong></p>
+        <p><a href="https://securestartups.com" target="_blank">Website: securestartups.com</a></p>
+    </footer>
+
+    <script>
+        let generatedLinks = [];
+
+        function generateLinks() {
+            const input = document.getElementById('domainInput').value;
+            const lines = input.split('\n').map(line => line.trim()).filter(line => line.length > 0);
+            const linkContainer = document.getElementById('linkContainer');
+            linkContainer.innerHTML = '';
+
+            generatedLinks = []; // Clear previous links
+            lines.forEach(domain => {
+                if (domain) {
+                    const fullLink = 'https://' + domain;
+                    const link = document.createElement('a');
+                    link.href = fullLink;
+                    link.target = '_blank';
+                    link.textContent = fullLink;
+                    link.classList.add('link');
+                    linkContainer.appendChild(link);
+                    generatedLinks.push(fullLink);
+                }
+            });
+        }
+
+        function openAllLinks() {
+            generatedLinks.forEach(link => {
+                window.open(link, '_blank');
+            });
+        }
+    </script>
+
+</body>
+</html>
